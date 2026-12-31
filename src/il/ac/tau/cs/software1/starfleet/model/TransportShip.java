@@ -35,7 +35,11 @@ public class TransportShip extends myBasicShip {
 	public int getPassengerCapacity() {
 		return passengerCapacity;
 	}
-
-	// TODO (Question 3): ships also need toString, equals and hashCode.
-	// Decide in which classes they should be written.
+	@Override
+	public String toString(){
+		String res = super.toString();
+		res = res + "\n\tCargoCapacity=" + cargoCapacity + "\n\tPassengerCapacity=" + passengerCapacity;
+		return res;
+	}
+	
 }

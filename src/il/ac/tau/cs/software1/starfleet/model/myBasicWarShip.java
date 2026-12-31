@@ -31,4 +31,10 @@ public abstract class myBasicWarShip extends myBasicShip {
         }
         return cost;
     }
+
+    @Override
+    public String toString(){
+        String res = super.toString() + "\n\tWeaponArray=" + weapons.toString();
+        return res;
+    }
 }
