@@ -1,7 +1,9 @@
 package il.ac.tau.cs.software1.starfleet.model;
 
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -15,8 +17,14 @@ public class StarfleetManager {
 	 * name
 	 */
 	public static List<String> getShipDescriptionsSortedByFirePowerAndCommissionYear (Collection<Spaceship> fleet) {
-		// TODO (Question 4): implement
-		return null;
+		List<Spaceship> temp = new ArrayList<>(fleet);
+		Collections.sort(temp, (s1,s2) -> {
+			if(s1.getFirePower() != s2.getFirePower()) {return Integer.compare(s2.getFirePower(), s1.getFirePower());}
+			if(s1.getCommissionYear() != s2.getCommissionYear()) {return Integer.compare(s2.getCommissionYear(), s1.getCommissionYear());}
+			return s1.getName().compareTo(s2.getName());
+		});
+		List<String> descriptions = temp.stream().map(x -> x.toString()).toList();
+		return descriptions;
 	}
 
 	/**
